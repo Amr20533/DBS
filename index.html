@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developed by Signatures — Built From Within</title>
+<meta name="description" content="Signatures develops residential, branded serviced and hotel apartments shaped by rhythm and built for belonging.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- flag scripting up front so reveal styles apply before first paint (no flash) -->
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+<!-- ============================================================ ICON SPRITE -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="markGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#F6B93B"/>
+      <stop offset="45%"  stop-color="#EE8B2B"/>
+      <stop offset="100%" stop-color="#C9451C"/>
+    </linearGradient>
+    <!-- Tapered vertical strokes forming a lens silhouette: the Signatures mark -->
+    <g id="markStrokes">
+      <ellipse cx="6"   cy="80" rx="1.5" ry="46"/>
+      <ellipse cx="17"  cy="80" rx="1.5" ry="58"/>
+      <ellipse cx="28"  cy="80" rx="1.5" ry="68"/>
+      <ellipse cx="39"  cy="80" rx="1.5" ry="74"/>
+      <ellipse cx="50"  cy="80" rx="1.5" ry="78"/>
+      <ellipse cx="61"  cy="80" rx="1.5" ry="80"/>
+      <ellipse cx="72"  cy="80" rx="1.5" ry="78"/>
+      <ellipse cx="83"  cy="80" rx="1.5" ry="74"/>
+      <ellipse cx="94"  cy="80" rx="1.5" ry="68"/>
+      <ellipse cx="105" cy="80" rx="1.5" ry="58"/>
+      <ellipse cx="116" cy="80" rx="1.5" ry="46"/>
+    </g>
+  </defs>
+
+  <symbol id="icon-mark" viewBox="0 0 122 160">
+    <use href="#markStrokes" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-mark-gradient" viewBox="0 0 122 160">
+    <use href="#markStrokes" fill="url(#markGradient)"/>
+  </symbol>
+
+  <symbol id="icon-search" viewBox="0 0 24 24">
+    <circle cx="10.5" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="6.4" y1="13.6" x2="2.5" y2="21.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-arrow-down" viewBox="0 0 16 22">
+    <line x1="8" y1="1" x2="8" y2="20" stroke="currentColor" stroke-width="1.2"/>
+    <polyline points="3,15 8,20.5 13,15" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  </symbol>
+
+  <symbol id="icon-chevron" viewBox="0 0 24 48">
+    <polyline points="4,4 20,24 4,44" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol>
+
+  <symbol id="icon-arrow-ne" viewBox="0 0 14 14">
+    <line x1="1.5" y1="12.5" x2="12" y2="2" stroke="currentColor" stroke-width="1.2"/>
+    <polyline points="4.5,2 12,2 12,9.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  </symbol>
+
+  <symbol id="icon-close" viewBox="0 0 40 40">
+    <line x1="4" y1="4" x2="36" y2="36" stroke="currentColor" stroke-width="2"/>
+    <line x1="36" y1="4" x2="4" y2="36" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+</svg>
+
+
+<!-- ============================================================== PRELOADER -->
+<div class="preloader" id="preloader" role="status" aria-live="polite">
+  <div class="preloader__inner">
+    <svg class="preloader__mark" aria-hidden="true"><use href="#icon-mark-gradient"/></svg>
+    <div class="preloader__foot">
+      <svg class="preloader__arrow" aria-hidden="true"><use href="#icon-arrow-down"/></svg>
+      <p class="preloader__welcome">Welcome to</p>
+      <p class="wordmark wordmark--light">
+        <span class="wordmark__lead">Developed</span>
+        <span class="wordmark__by">by</span>
+        <span class="wordmark__main">Signatures</span>
+      </p>
+      <p class="preloader__cue">Scroll down</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================================================================= HEADER -->
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top" aria-label="Developed by Signatures — home">
+    <svg class="brand__mark" aria-hidden="true"><use href="#icon-mark"/></svg>
+    <span class="wordmark">
+      <span class="wordmark__lead">Developed</span>
+      <span class="wordmark__by">by</span>
+      <span class="wordmark__main">Signatures</span>
+    </span>
+  </a>
+
+  <div class="site-header__actions">
+    <button class="header-btn" type="button" id="searchToggle" aria-expanded="false" aria-controls="searchPanel">
+      <span class="header-btn__label">Search</span>
+      <svg class="header-btn__icon header-btn__icon--search" aria-hidden="true"><use href="#icon-search"/></svg>
+    </button>
+
+    <button class="header-btn" type="button" id="menuToggle" aria-expanded="false" aria-controls="menuOverlay">
+      <span class="header-btn__label">Menu</span>
+      <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      <svg class="header-btn__icon header-btn__icon--close" aria-hidden="true"><use href="#icon-close"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<!-- =========================================================== SEARCH PANEL -->
+<div class="search-panel" id="searchPanel" hidden>
+  <form class="search-panel__form" role="search" action="#" onsubmit="return false;">
+    <label class="sr-only" for="searchInput">Search the site</label>
+    <input class="search-panel__input" id="searchInput" type="search" placeholder="What are you looking for?" autocomplete="off">
+    <button class="search-panel__submit" type="submit">Search</button>
+  </form>
+</div>
+
+
+<!-- =========================================================== MENU OVERLAY -->
+<nav class="menu-overlay" id="menuOverlay" aria-label="Main" hidden>
+  <div class="menu-overlay__inner">
+    <svg class="menu-overlay__mark" aria-hidden="true"><use href="#icon-mark-gradient"/></svg>
+
+    <ul class="menu-list">
+      <li><a class="menu-list__link is-current" href="#top" aria-current="page">Main</a></li>
+      <li><a class="menu-list__link" href="#projects">Our Projects</a></li>
+      <li><a class="menu-list__link" href="#about">About Us</a></li>
+      <li><a class="menu-list__link" href="#partners">Our Partners</a></li>
+      <li><a class="menu-list__link" href="#news">News</a></li>
+      <li><a class="menu-list__link" href="#contact" data-open-contact>Contact</a></li>
+    </ul>
+
+    <ul class="social social--overlay">
+      <li><a href="https://wa.me/19000" rel="noopener">Whastapp</a></li>
+      <li><a href="https://instagram.com" rel="noopener">Instagram</a></li>
+      <li><a href="https://facebook.com" rel="noopener">Facebook</a></li>
+      <li><a href="https://youtube.com" rel="noopener">YouTube</a></li>
+    </ul>
+
+    <p class="copyright copyright--overlay">Copy Rights &copy; All Rights Reserved</p>
+  </div>
+</nav>
+
+
+<main id="top">
+
+  <!-- ============================================================ HOME HERO -->
+  <section class="hero" id="home" aria-roledescription="carousel" aria-label="Signature stories">
+    <div class="hero__viewport">
+
+      <article class="hero__slide is-active" aria-roledescription="slide" aria-label="1 of 2">
+        <picture><source srcset="assets/images/hero-01.webp" type="image/webp"><img class="hero__image" data-parallax="0.06" src="assets/images/hero-01.jpg" alt="A smiling woman photographed against a pale background" width="2000" height="2084" loading="eager" decoding="async"></picture>
+        <div class="hero__content">
+          <h1 class="hero__title">Shaped by rhythm.<br>Built for belonging.</h1>
+        </div>
+      </article>
+
+      <article class="hero__slide" aria-roledescription="slide" aria-label="2 of 2">
+        <img class="hero__image" data-parallax="0.06" src="assets/images/hero-03.jpg" alt="A warm-toned interior scene in low light" width="1200" height="1678" loading="lazy" decoding="async">
+        <div class="hero__content">
+          <h2 class="hero__title">Designed for life.<br>Built with intention.</h2>
+        </div>
+      </article>
+
+      <p class="hero__signature">Built From Within</p>
+
+      <div class="hero__controls">
+        <button class="hero__next" type="button" id="heroNext" data-magnetic>
+          <span class="hero__next-label">Next</span>
+          <svg class="hero__next-icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          <span class="sr-only">Show the next story</span>
+        </button>
+        <div class="dots dots--light" id="heroDots"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================== PROJECTS INTRO -->
+  <section class="page-hero" id="projects" aria-labelledby="projectsTitle">
+    <div class="band">
+      <h2 class="band__title" data-reveal="rise" id="projectsTitle">Our Projects</h2>
+    </div>
+    <div class="page-hero__media">
+      <picture><source srcset="assets/images/projects-hero.webp" type="image/webp"><img class="page-hero__image" data-parallax="0.05" src="assets/images/projects-hero.jpg" alt="A woman with a calm expression, lit by warm daylight" width="1984" height="2400" loading="lazy" decoding="async"></picture>
+      <p class="page-hero__lede" data-reveal="left">
+        Discover our ongoing and completed projects to see how we bring to life
+        the concepts that are shaping the future of real estate.
+      </p>
+      <a class="scroll-cue" data-reveal="fade" href="#projects-carousel">
+        <svg class="scroll-cue__arrow" aria-hidden="true"><use href="#icon-arrow-down"/></svg>
+        <span>Scroll down</span>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ==================================================== PROJECTS CAROUSEL -->
+  <section class="carousel carousel--mint" id="projects-carousel" data-carousel aria-label="Project gallery">
+    <div class="carousel__viewport" data-carousel-viewport>
+      <ul class="carousel__track" data-carousel-track data-reveal-group>
+        <li class="carousel__slide">
+          <article class="card" data-reveal>
+            <picture><source srcset="assets/images/project-01.webp" type="image/webp"><img class="card__image" src="assets/images/project-01.jpg" alt="A bright, minimal architectural interior" width="880" height="1100" loading="lazy" decoding="async"></picture>
+            <a class="card__overlay" href="#projects-carousel"><span>Check the full project</span><svg aria-hidden="true"><use href="#icon-arrow-ne"/></svg></a>
+          </article>
+        </li>
+        <li class="carousel__slide">
+          <article class="card" data-reveal>
+            <picture><source srcset="assets/images/project-02.webp" type="image/webp"><img class="card__image" src="assets/images/project-02.jpg" alt="A muted architectural elevation in soft daylight" width="736" height="977" loading="lazy" decoding="async"></picture>
+            <a class="card__overlay" href="#projects-carousel"><span>Check the full project</span><svg aria-hidden="true"><use href="#icon-arrow-ne"/></svg></a>
+          </article>
+        </li>
+        <li class="carousel__slide">
+          <article class="card" data-reveal>
+            <picture><source srcset="assets/images/project-03.webp" type="image/webp"><img class="card__image" src="assets/images/project-03.jpg" alt="A pale building facade in warm neutral light" width="900" height="1350" loading="lazy" decoding="async"></picture>
+            <a class="card__overlay" href="#projects-carousel"><span>Check the full project</span><svg aria-hidden="true"><use href="#icon-arrow-ne"/></svg></a>
+          </article>
+        </li>
+        <li class="carousel__slide">
+          <article class="card" data-reveal>
+            <picture><source srcset="assets/images/project-04.webp" type="image/webp"><img class="card__image" src="assets/images/project-04.jpg" alt="Modern architecture set among planting, under a clear sky" width="900" height="1195" loading="lazy" decoding="async"></picture>
+            <a class="card__overlay" href="#projects-carousel"><span>Check the full project</span><svg aria-hidden="true"><use href="#icon-arrow-ne"/></svg></a>
+          </article>
+        </li>
+      </ul>
+    </div>
+
+    <div class="carousel__panel">
+      <button class="carousel__nav carousel__nav--prev" type="button" data-carousel-prev aria-label="Previous projects">
+        <svg aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+
+      <div class="carousel__meta" data-reveal="fade">
+        <h3 class="carousel__title">Our Projects</h3>
+        <p class="carousel__text">
+          Construction is under way on our newest address in New Cairo. Each plot is
+          planned around daylight, shade and the walk between buildings, so that the
+          public spaces feel settled long before the last unit is handed over. Follow
+          the build as foundations, structure and landscape come together.
+        </p>
+      </div>
+
+      <button class="carousel__nav carousel__nav--next" type="button" data-carousel-next aria-label="More projects">
+        <svg aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+
+      <div class="dots dots--dark" data-carousel-dots></div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================= ABOUT INTRO -->
+  <section class="page-hero" id="about" aria-labelledby="aboutTitle">
+    <div class="band">
+      <h2 class="band__title" data-reveal="rise" id="aboutTitle">About Us</h2>
+    </div>
+    <div class="page-hero__media">
+      <img class="page-hero__image" data-parallax="0.05" src="assets/images/about-hero.jpg" alt="An elegant back view portrait, photographed in black and white" width="1920" height="2400" loading="lazy" decoding="async">
+      <div class="page-hero__lede page-hero__lede--wide" data-reveal="left">
+        <p>
+          If the true signature lies in the people behind creation, then the source of
+          value is internal before it is external. What defines a place is not only what
+          is built, but the thinking, intention, and human imprint that precede it. The
+          result is a philosophy where creation begins from the inside — from identity,
+          conviction, and vision — before it ever takes physical form.
+        </p>
+        <p class="page-hero__quote">&ldquo;Built From Within.&rdquo;</p>
+      </div>
+      <a class="scroll-cue" data-reveal="fade" href="#chairman">
+        <svg class="scroll-cue__arrow" aria-hidden="true"><use href="#icon-arrow-down"/></svg>
+        <span>Scroll down</span>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ============================================================= CHAIRMAN -->
+  <!-- <section class="chairman" id="chairman" aria-labelledby="chairmanTitle">
+    <div class="chairman__inner">
+      <figure class="chairman__portrait" data-reveal="left">
+        <picture><source srcset="assets/images/chairman.webp" type="image/webp"><img class="" src="assets/images/chairman.jpg" alt="Portrait of Yasser Farouk, Chairman, in black and white" width="1100" height="1375" loading="lazy" decoding="async"></picture>
+      </figure>
+
+      <div class="chairman__body" data-reveal="right">
+        <h2 class="chairman__eyebrow" id="chairmanTitle">The Human Mark</h2>
+        <p class="chairman__role">Chairman</p>
+        <p class="chairman__name">Yasser Farouk</p>
+        <div class="chairman__text">
+          <p>
+            We started with a simple conviction: a building is only as good as the life it
+            makes possible. Everything else — the massing, the materials, the finish of a
+            handrail — follows from that. So we begin each project with the people who will
+            use it, and we keep asking about them until the drawings answer.
+          </p>
+          <p>
+            That discipline is slower at the start and faster everywhere afterwards. It gives
+            our teams a clear brief, our partners a clear standard, and our residents a place
+            that still feels considered a decade after handover. It is the mark we want to
+            leave, and the reason we build from within.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+
+  <!-- ============================================================= PARTNERS -->
+  <section class="partners" id="partners" aria-labelledby="partnersTitle">
+    <div class="band">
+      <h2 class="band__title" data-reveal="rise" id="partnersTitle">Our Partners</h2>
+    </div>
+
+    <div class="partners__body" data-reveal-group>
+      <div class="partner-row">
+        <ul class="partner-row__heads">
+          <li class="partner" data-reveal>
+            <p class="partner__tier">Core.</p>
+            <p class="partner__role">Founding partner.</p>
+            <p class="partner__name">Power Axes Internaional Group</p>
+          </li>
+          <li class="partner" data-reveal>
+            <p class="partner__tier">Core.</p>
+            <p class="partner__role">Infrastructure.</p>
+            <p class="partner__name">Tameer</p>
+          </li>
+          <li class="partner" data-reveal>
+            <p class="partner__tier">Core.</p>
+            <p class="partner__role">Project concept.</p>
+            <p class="partner__name">Solidere</p>
+          </li>
+        </ul>
+        <ul class="partner-row__logos" data-reveal="fade">
+          <li><img src="assets/logos/ap-group.svg" alt="Power Axes Internaional Group logo"></li>
+          <li><img src="assets/logos/tameer.svg" alt="Tameer logo"></li>
+          <li><img src="assets/logos/solidere.svg" alt="Solidere International logo"></li>
+        </ul>
+      </div>
+
+      <!-- <div class="partner-row">
+        <ul class="partner-row__heads">
+          <li class="partner" data-reveal>
+            <p class="partner__tier">Lifestyle.</p>
+            <p class="partner__role">Entertainment partner.</p>
+            <p class="partner__name">Vertex</p>
+          </li>
+          <li class="partner" data-reveal>
+            <p class="partner__tier">Lifestyle.</p>
+            <p class="partner__role">Retail partner.</p>
+            <p class="partner__name">Monoprix</p>
+          </li>
+          <li class="partner" data-reveal>
+            <p class="partner__tier">Lifestyle.</p>
+            <p class="partner__role">Wellness partner.</p>
+            <p class="partner__name">Befit 360</p>
+          </li>
+        </ul>
+        <ul class="partner-row__logos" data-reveal="fade">
+          <li><img src="assets/logos/vertex.svg" alt="Vertex logo"></li>
+          <li><img src="assets/logos/monoprix.svg" alt="Monoprix logo"></li>
+          <li><img src="assets/logos/befit-360.svg" alt="Befit 360 logo"></li>
+        </ul>
+      </div> -->
+    </div>
+  </section>
+
+
+  <!-- ========================================== BRANDED SERVICED APARTMENTS -->
+  <section class="carousel carousel--mist" id="branded-serviced" data-carousel aria-label="Branded serviced apartments">
+    <div class="carousel__viewport" data-carousel-viewport>
+      <ul class="carousel__track" data-carousel-track data-reveal-group>
+        <li class="carousel__slide"><article class="card" data-reveal><picture><source srcset="assets/images/serviced-01.webp" type="image/webp"><img class="card__image" src="assets/images/serviced-01.jpg" alt="Interior of a branded serviced apartment" width="735" height="827" loading="lazy" decoding="async"></picture></article></li>
+        <li class="carousel__slide"><article class="card" data-reveal><picture><source srcset="assets/images/serviced-02.webp" type="image/webp"><img class="card__image" src="assets/images/serviced-02.jpg" alt="A serviced apartment living space in warm daylight" width="900" height="1012" loading="lazy" decoding="async"></picture></article></li>
+        <li class="carousel__slide"><article class="card" data-reveal><picture><source srcset="assets/images/serviced-03.webp" type="image/webp"><img class="card__image" src="assets/images/serviced-03.jpg" alt="A furnished bedroom in a serviced residence" width="900" height="1013" loading="lazy" decoding="async"></picture></article></li>
+        <li class="carousel__slide"><article class="card" data-reveal><picture><source srcset="assets/images/serviced-04.webp" type="image/webp"><img class="card__image" src="assets/images/serviced-04.jpg" alt="A serviced apartment interior with layered warm tones" width="900" height="1012" loading="lazy" decoding="async"></picture></article></li>
+      </ul>
+    </div>
+
+    <div class="carousel__panel">
+      <button class="carousel__nav carousel__nav--prev" type="button" data-carousel-prev aria-label="Previous images">
+        <svg aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+      <div class="carousel__meta" data-reveal="fade">
+        <h3 class="carousel__title carousel__title--accent">Branded Serviced<br>Apartments</h3>
+        <p class="carousel__text">
+          Fully serviced residences operated to hotel standards, with housekeeping,
+          maintenance and concierge included in the monthly charge. Layouts run from
+          studios to three bedrooms, each delivered furnished and ready to live in.
+        </p>
+      </div>
+      <button class="carousel__nav carousel__nav--next" type="button" data-carousel-next aria-label="More images">
+        <svg aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+      <div class="dots dots--dark" data-carousel-dots></div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================== HOTEL APARTMENTS -->
+  <section class="carousel carousel--cream" id="hotel-apartments" data-carousel aria-label="Hotel apartments">
+    <div class="carousel__viewport" data-carousel-viewport>
+      <ul class="carousel__track" data-carousel-track data-reveal-group>
+        <li class="carousel__slide"><article class="card" data-reveal><picture><source srcset="assets/images/hotel-01.webp" type="image/webp"><img class="card__image" src="assets/images/hotel-01.jpg" alt="A hotel apartment interior in warm, low light" width="736" height="828" loading="lazy" decoding="async"></picture></article></li>
+        <li class="carousel__slide"><article class="card" data-reveal><picture><source srcset="assets/images/hotel-02.webp" type="image/webp"><img class="card__image" src="assets/images/hotel-02.jpg" alt="A seating area within a hotel apartment" width="736" height="828" loading="lazy" decoding="async"></picture></article></li>
+        <li class="carousel__slide"><article class="card" data-reveal><picture><source srcset="assets/images/hotel-03.webp" type="image/webp"><img class="card__image" src="assets/images/hotel-03.jpg" alt="A shaded hotel apartment interior" width="900" height="1012" loading="lazy" decoding="async"></picture></article></li>
+        <li class="carousel__slide"><article class="card" data-reveal><picture><source srcset="assets/images/hotel-04.webp" type="image/webp"><img class="card__image" src="assets/images/hotel-04.jpg" alt="A richly toned hotel apartment lounge" width="736" height="829" loading="lazy" decoding="async"></picture></article></li>
+      </ul>
+    </div>
+
+    <div class="carousel__panel">
+      <button class="carousel__nav carousel__nav--prev" type="button" data-carousel-prev aria-label="Previous images">
+        <svg aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+      <div class="carousel__meta" data-reveal="fade">
+        <h3 class="carousel__title carousel__title--accent">Hotel Apartments</h3>
+        <p class="carousel__text">
+          Short and long stays under one operator, with a lobby, restaurant and pool deck
+          shared across the building. Rooms are serviced daily and can be booked by the
+          night, the month or the season.
+        </p>
+      </div>
+      <button class="carousel__nav carousel__nav--next" type="button" data-carousel-next aria-label="More images">
+        <svg aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+      <div class="dots dots--dark" data-carousel-dots></div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================== NEWS INTRO -->
+  <section class="page-hero" id="news" aria-labelledby="newsTitle">
+    <div class="band">
+      <h2 class="band__title" data-reveal="rise" id="newsTitle">Latest News</h2>
+    </div>
+    <div class="page-hero__media">
+      <picture><source srcset="assets/images/news-hero.webp" type="image/webp"><img class="page-hero__image" data-parallax="0.05" src="assets/images/news-hero.jpg" alt="People gathered in a warmly lit interior" width="2000" height="1333" loading="lazy" decoding="async"></picture>
+      <div class="page-hero__lede page-hero__lede--sans" data-reveal="left">
+        <p class="page-hero__kicker">Design Insights</p>
+        <p>Designing interiors that age well:<br>A material philosophy.</p>
+      </div>
+      <a class="scroll-cue" data-reveal="fade" href="#news-carousel">
+        <svg class="scroll-cue__arrow" aria-hidden="true"><use href="#icon-arrow-down"/></svg>
+        <span>Scroll down</span>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ======================================================== NEWS CAROUSEL -->
+  <section class="carousel carousel--bare" id="news-carousel" data-carousel aria-label="Latest articles">
+    <div class="carousel__viewport" data-carousel-viewport>
+      <ul class="carousel__track" data-carousel-track data-reveal-group>
+        <li class="carousel__slide">
+          <article class="card card--tall" data-reveal>
+            <picture><source srcset="assets/images/news-01.webp" type="image/webp"><img class="card__image" src="assets/images/news-01.jpg" alt="An editorial fashion portrait" width="900" height="1087" loading="lazy" decoding="async"></picture>
+            <a class="card__overlay card__overlay--static" href="#news-carousel"><span>Check the full article</span><svg aria-hidden="true"><use href="#icon-arrow-ne"/></svg></a>
+          </article>
+        </li>
+        <li class="carousel__slide">
+          <article class="card card--tall" data-reveal>
+            <picture><source srcset="assets/images/news-02.webp" type="image/webp"><img class="card__image" src="assets/images/news-02.jpg" alt="A timber-lined interior in warm raking light" width="736" height="1103" loading="lazy" decoding="async"></picture>
+            <a class="card__overlay card__overlay--static" href="#news-carousel"><span>Check the full article</span><svg aria-hidden="true"><use href="#icon-arrow-ne"/></svg></a>
+          </article>
+        </li>
+        <li class="carousel__slide">
+          <article class="card card--tall" data-reveal>
+            <picture><source srcset="assets/images/news-03.webp" type="image/webp"><img class="card__image" src="assets/images/news-03.jpg" alt="An architectural interior, photographed in black and white" width="900" height="1349" loading="lazy" decoding="async"></picture>
+            <a class="card__overlay card__overlay--static" href="#news-carousel"><span>Check the full article</span><svg aria-hidden="true"><use href="#icon-arrow-ne"/></svg></a>
+          </article>
+        </li>
+        <li class="carousel__slide">
+          <article class="card card--tall" data-reveal>
+            <picture><source srcset="assets/images/news-04.webp" type="image/webp"><img class="card__image" src="assets/images/news-04.jpg" alt="A cool-toned architectural exterior" width="900" height="1350" loading="lazy" decoding="async"></picture>
+            <a class="card__overlay card__overlay--static" href="#news-carousel"><span>Check the full article</span><svg aria-hidden="true"><use href="#icon-arrow-ne"/></svg></a>
+          </article>
+        </li>
+      </ul>
+    </div>
+
+    <div class="carousel__panel carousel__panel--bare">
+      <button class="carousel__nav carousel__nav--prev" type="button" data-carousel-prev aria-label="Previous articles">
+        <svg aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+      <div class="dots dots--dark" data-carousel-dots></div>
+      <button class="carousel__nav carousel__nav--next" type="button" data-carousel-next aria-label="More articles">
+        <svg aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ================================================================= FOOTER -->
+<footer class="site-footer">
+  <ul class="social">
+    <li><a href="https://wa.me/19000" rel="noopener">Whastapp</a></li>
+    <li><a href="https://instagram.com" rel="noopener">Instagram</a></li>
+    <li><a href="https://facebook.com" rel="noopener">Facebook</a></li>
+    <li><a href="https://youtube.com" rel="noopener">YouTube</a></li>
+  </ul>
+  <p class="copyright">Copy Rights &copy; All Rights Reserved</p>
+</footer>
+
+
+<!-- ======================================================== CONTACT OVERLAY -->
+<section class="contact-overlay" id="contact" aria-labelledby="contactTitle" hidden>
+  <div class="contact-overlay__inner">
+    <svg class="contact-overlay__mark" aria-hidden="true"><use href="#icon-mark-gradient"/></svg>
+    <h2 class="contact-overlay__title" id="contactTitle">Contact Us</h2>
+
+    <div class="contact-grid">
+      <div class="contact-details">
+        <p class="contact-details__line"><a href="tel:19000">Call 19000</a></p>
+        <p class="contact-details__line"><a href="mailto:info@devbysignatures.com">info@devbysignatures.com</a></p>
+        <p class="contact-details__body">
+          We’re here to turn your vision into reality. Whether you’re planning a new project,
+          exploring collaboration opportunities, or simply want to learn more about our services,
+          our team is ready to connect.
+        </p>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field">
+          <label class="sr-only" for="fieldName">Your name</label>
+          <input class="field__input" id="fieldName" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label class="sr-only" for="fieldEmail">Email address</label>
+          <input class="field__input" id="fieldEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label class="sr-only" for="fieldPhone">Phone number</label>
+          <input class="field__input" id="fieldPhone" name="phone" type="tel" placeholder="+23500000000000" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label class="sr-only" for="fieldInterest">Interested in</label>
+          <select class="field__input field__input--select" id="fieldInterest" name="interest">
+            <option value="" selected>Interested in</option>
+            <option value="residences">Residences</option>
+            <option value="branded-serviced">Branded serviced apartments</option>
+            <option value="hotel">Hotel apartments</option>
+            <option value="partnership">Partnership</option>
+            <option value="careers">Careers</option>
+          </select>
+        </div>
+
+        <div class="field field--wide">
+          <label class="sr-only" for="fieldMessage">How can we help?</label>
+          <textarea class="field__input field__input--area" id="fieldMessage" name="message" rows="3" placeholder="How can we help?"></textarea>
+        </div>
+
+        <div class="contact-form__actions">
+          <button class="btn-send" type="submit">Send your message</button>
+        </div>
+
+        <p class="contact-form__status" id="contactStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <p class="copyright copyright--overlay">Copy Rights &copy; All Rights Reserved</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
